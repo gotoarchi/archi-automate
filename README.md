@@ -18,7 +18,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 
 ## See it working
 
-Real examples made with Archi Automate, each with the prompt and the tools behind it, on **[archiautomate.com](https://archiautomate.com/examples/)**.
+Real examples made with Archi Automate, each with the prompt and the tools behind it, on **[archiautomate.com](https://archiautomate.com/)**.
 
 <p>
 <a href="https://archiautomate.com/renders/grundtvigs-church-west-front/"><img src="docs/media/showcase/grundtvigs-church-west-front.jpg" width="32%" alt="Grundtvig's Church, West Front: an AI-generated render from a Revit view"></a>
@@ -27,6 +27,27 @@ Real examples made with Archi Automate, each with the prompt and the tools behin
 </p>
 
 **Render**: [Grundtvig's Church, West Front](https://archiautomate.com/renders/grundtvigs-church-west-front/) (AI-generated) · **Sun study**: [Trafalgar Square, sun hours on 21 June](https://archiautomate.com/simulations/trafalgar-square-sun-hours/) · **Model**: [Farnsworth House in Revit](https://archiautomate.com/models/farnsworth-house-anatomi/) · **[Prompts](https://archiautomate.com/prompts/)** to copy and adapt.
+
+### Examples by program and skill
+
+Each example has the prompt, the tools used, the result and its limits on its page. The full index, with one line per example, is in **[EXAMPLES.md](EXAMPLES.md)**.
+
+| Program | What the examples cover | Start here |
+|---|---|---|
+| **Revit** | a model built from survey sheets; AI renders and rendered drawings from a Revit view; facade sun, daylight and glare studies | [Farnsworth House modelled in Revit](https://archiautomate.com/models/farnsworth-house-anatomi/) · [Revit view to AI render](https://archiautomate.com/workflows/revit-view-to-ai-render/) · [all Revit examples](https://archiautomate.com/workflows/programs/revit/) |
+| **Rhino and Grasshopper** | a Grasshopper definition from a Rhino form; a site modelled from open elevation data; a timber frame searched inside a wall | [Grasshopper definition from a Rhino model](https://archiautomate.com/workflows/grasshopper-definition-from-a-rhino-model/) · [all Rhino examples](https://archiautomate.com/workflows/programs/rhino/) |
+| **IFC / openBIM** | IDS, BCF, clash, bSDD, COBie, quantities, embodied carbon, AR | [IDS from a sentence](https://archiautomate.com/workflows/ids-from-a-sentence/) · [Clash register](https://archiautomate.com/workflows/clash-register/) · [all IFC examples](https://archiautomate.com/workflows/programs/ifc/) |
+| **Open site data** | sun hours and wind on city squares, from OpenStreetMap context | [Sun hours on Trafalgar Square](https://archiautomate.com/simulations/trafalgar-square-sun-hours/) · [Wind speed-up on Trafalgar Square](https://archiautomate.com/simulations/trafalgar-square-wind-speedup/) |
+
+| Skill | Examples |
+|---|---|
+| **Modelling** | [Modelled from survey drawings](https://archiautomate.com/workflows/modelled-from-survey-drawings/) · [Landscape from open elevation data](https://archiautomate.com/workflows/landscape-from-open-elevation-data/) |
+| **Rendering** | [Zurich office, Golden hour](https://archiautomate.com/renders/zurich-office-golden-hour/) · [Farnsworth House, White Hush](https://archiautomate.com/renders/farnsworth-white-hush/) · [all renders](https://archiautomate.com/renders/) |
+| **Drawings** | [Grundtvig's Church, Rendered sections](https://archiautomate.com/drawings/grundtvigs-church-rendered-sections/) · [Rendered elevations](https://archiautomate.com/drawings/grundtvigs-church-rendered-elevations/) |
+| **Simulation** | [Sun hours on a city square](https://archiautomate.com/workflows/sun-hours-on-a-city-square/) · [Pedestrian wind screening](https://archiautomate.com/workflows/pedestrian-wind-screening/) · [all simulations](https://archiautomate.com/simulations/) |
+| **Checks and data** | [Revit to IFC, checked with IDS](https://archiautomate.com/workflows/revit-to-ifc-checked-with-ids/) · [Carbon per m²](https://archiautomate.com/workflows/carbon-per-m2/) · [COBie handover](https://archiautomate.com/workflows/cobie-handover/) |
+
+Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
 
@@ -217,7 +238,8 @@ Full step-by-step setup, per-client instructions, and troubleshooting are in the
 
 ## Learn more
 
-- [Examples](https://archiautomate.com/examples/): renders, sun studies and models, with the prompts and tools behind them
+- [Examples](https://archiautomate.com/): renders, sun studies and models, with the prompts and tools behind them
+- [Examples by program and skill](EXAMPLES.md): the full index, one line per example
 - **Product overview:** https://goto.archi/ai-for-aec
 - **User guide:** https://goto.archi/archi-automate-user-guide
 - **Free guide — Working with Tekla Structures through the Dynamic Bridge:** [`guides/tekla-structures/`](guides/tekla-structures/)
