@@ -1,8 +1,8 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.34**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.45**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
-All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with a cross-host discovery tool so the AI can target any open session.
+All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
 ---
 
@@ -31,10 +31,13 @@ All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `arch
 - Every generation is served by its own signed add-on, built from one shared source. The installer detects each Archicad on the machine and deploys the matching build, so mixed-version offices need no special handling. After an update, run the installer and restart Archicad: the automatic update cannot replace the add-on inside Archicad.
 - Tested live in Archicad 29 and 30; Archicad 27 and 28 run the same add-on code. Not yet: creating new polygon walls, editing existing library parts in place, working in Teamwork projects (the AI can reserve elements).
 
-## Rhino 8
+## Rhino 8 and 9
 - Read and query geometry and document data; author and modify; governed writes wrapped in a single undo step.
+- One plug-in for every Rhino 8 (8.17 or later) and Rhino 9 (since 27.44).
 
-## Grasshopper (inside Rhino 8)
+## Grasshopper (inside Rhino 8 and 9)
+Grasshopper 1. Grasshopper 2 is not supported.
+
 The AI works on the **definition itself**, not just the geometry it produces.
 
 **Read**
@@ -90,9 +93,13 @@ The AI works on the **definition itself**, not just the geometry it produces.
 
 Tekla and Tekla Structures are trademarks of Trimble. Archi Automate is independent and is not affiliated with or endorsed by Trimble.
 
-## Vectorworks 2026
-- Read and query document data; create and delete elements; export the scene for downstream simulation.
+## Vectorworks 2026 and 2027
+- Read and query document data; create and delete elements; export the scene for downstream simulation; save to a new file.
 - Governed automation, with reads and writes dispatched so long queries never block interactive work.
+- **One undo step per AI change**, and a write task that fails is rolled back (since 27.45).
+- **Building blocks** for walls, slabs, hip and gable roofs, and doors and windows cut into walls, each measured after Vectorworks has rebuilt it (since 27.45).
+- **API search** of the installed version's Python reference, and **view capture** so the AI sees the drawing (since 27.45).
+- While Vectorworks shows its Home screen or a dialog, nothing runs and the AI is told so; the connection recovers when it closes. Any install drive; localised editions use their own user folder (since 27.45).
 
 ## SketchUp 2026
 - Read and query the model and its entities; export the scene, as Collada and, since 27.30, as a `.glb` that Unreal Engine can import.
@@ -247,7 +254,7 @@ inside your agent — with a price before you spend and a provenance record afte
 ---
 
 ## Compatibility
-- **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; guided setup for JetBrains AI Assistant.
+- **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; steps to set up JetBrains AI Assistant by hand.
 - **Recommended models** for reliable AI-composed automation: Claude Opus-class High or better; GPT-5.5 High or better.
 - **Platform:** Windows. The cloud connectors — Forma and Construction Cloud / BIM 360 — need only an internet connection and an Autodesk account.
 

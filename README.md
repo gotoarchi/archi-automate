@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. New in 27.33: start your free trial or enter your license key right in setup.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. New in 27.45: the Windows setup also sets up the design apps and AI assistants it finds, with no click after the install; and Vectorworks 2027.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,9 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.37-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.45-4d4d4d)](https://goto.archi/ai-for-aec)
+
+**Platforms:** Windows. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
 ---
 
@@ -51,13 +53,30 @@ Renders are AI-generated and labelled as such on their pages. Studies marked "in
 
 ---
 
-## What's new in 27.34
+## What's new in 27.45
 
-- **AutoCAD 2021, 2022, 2023 and 2024.** Archi Automate now works in AutoCAD 2021 to 2027. The older releases run AutoCAD's .NET Framework 4.8, so they get their own build of the same AutoCAD plug-in, with the same tools. **AutoCAD 2021-2024 users: run the 27.34 installer**; the automatic update does not install the AutoCAD plug-in.
-- **A way to buy when the license runs out.** When a trial has ended, the message in every application now ends with a link to buy a license.
-- No other change to the tools.
+- **Set up during the install, on Windows.** Setup's Options page names the design apps and AI assistants it found, under **Set up the design apps and AI assistants** (ticked). When the install succeeds, the Hub opens by itself and sets them all up at once, with no click. No app is ever closed: an app that is open loads Archi Automate the next time you start it. JetBrains is set up by hand, with the steps shown. Windsurf is not set up automatically: connect it from the Hub's **LLMs** page. Untick the option and the Hub opens on its list at Finish; **Set up apps again** is under **Help**.
+- **Uninstall removes only the entries Archi Automate added** to your assistants' settings. Entries you changed or added yourself stay.
+- **Check the connection:** ask your assistant to run `archi_check_connection`. A reply that starts with "Connected" means it works, with no design app open. It also gives the version, your license state, the supported design apps found on your computer and the open sessions.
+- **Vectorworks 2027.** Archi Automate now works in Vectorworks 2027 on Windows, and still in Vectorworks 2026. It finds Vectorworks on any drive, and localised editions (for example Norwegian or German) get the plug-in in the user folder Vectorworks really uses. **Vectorworks users: run the 27.45 installer, or click Retry setup on the Vectorworks card in the Hub, then restart Vectorworks.**
+- **Dialogs no longer hang the connection.** While Vectorworks shows its Home screen or a dialog, the assistant is told to close it and retry, and nothing runs. When it closes, the connection works again without a restart. A change that waited too long to start is dropped, never run late.
+- **One undo step per AI change** in Vectorworks, and a write task that fails is rolled back.
+- **Building blocks** for walls, slabs, hip and gable roofs, and doors and windows cut into walls, each measured after Vectorworks has rebuilt it.
+- **New in Vectorworks:** `vectorworks_api_search` looks up Vectorworks' Python functions in the version you have installed.
+- The Vectorworks workspace step repairs itself after an interruption, and when the activity log is on, every change is recorded when it arrives, so a change that never finished is visible.
+- **Your assistant can now take a picture of the view** in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks to check its work (`archicad_capture_view`, `autocad_capture_view`, `blender_capture_view`, `qgis_capture_view`, `rhino_capture_view`, `sketchup_capture_view`, `unreal_capture_view`, `vectorworks_capture_view`). Your model does not change. Run the 27.45 installer, or click Retry setup on any card in the Hub that shows it, so each app gets its 27.45 plug-in.
+
+➡️ Setup step by step: [user guide](https://goto.archi/archi-automate-user-guide).
 
 ## Earlier releases
+
+**27.44** — Vectorworks 2026 (preview) set up by the installer, with no menu click in Vectorworks; one plug-in for Rhino 8 and Rhino 9 (Grasshopper 1 tools work in Rhino 9; Grasshopper 2 is not supported); a Mistral Vibe card; separate Claude and Claude Code cards, with the exact steps after Connect.
+
+**27.43** — option search for facade-bay studies (`sim_option_search`), outdoor comfort as UTCI (`sim_outdoor_comfort`); embodied carbon counts only your building, not the site context.
+
+**27.35 to 27.42** — sun studies in the viewer, a wind quick look and a pedestrian wind comfort study, facade analyses, a citable record on every result, whole-life carbon per option, and Revit document tools: see the version history in the [user guide](https://goto.archi/archi-automate-user-guide).
+
+**27.34** — AutoCAD 2021 to 2024, with their own build of the AutoCAD plug-in (run the installer to get it); a link to buy a license in the message shown when a trial has ended.
 
 **27.33** — Setup starts the 14-day trial (name, email and a 6-digit PIN) or saves your license key; nothing to register when you are already licensed, and updates do not ask again. The full end-user license agreement in setup. Fixed: license checks on computers set to a non-Gregorian calendar.
 
@@ -105,9 +124,9 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **Autodesk Revit** | 2024, 2025, 2026, 2027 | In-process add-in |
 | **Autodesk AutoCAD** | 2021, 2022, 2023, 2024, 2025, 2026, 2027 | In-process plug-in (per-release bundle) |
 | **Graphisoft Archicad** | 27, 28, 29, 30 | Native add-on + bridge (signed, per version) |
-| **Rhino (McNeel)** | 8 — incl. **Grasshopper** | Rhino plug-in |
+| **Rhino (McNeel)** | 8, 9 — incl. **Grasshopper** (Grasshopper 1) | Rhino plug-in |
 | **Dynamic Bridge** — works with Tekla Structures | Applications with a .NET Framework API, 64-bit; tested with Tekla Structures 2026 | Nothing installed into the application; your assistant sets it up the first time you ask. No read-only mode |
-| **Vectorworks** | 2026 | In-process plug-in |
+| **Vectorworks** | 2026, 2027 | In-process plug-in |
 | **Trimble SketchUp** | 2026 | Ruby extension |
 | **Blender** | current releases | Python add-on |
 | **QGIS** | current releases | Python plug-in |
@@ -128,7 +147,7 @@ Unreal Engine works in the Unreal Editor only and adds nothing to packaged proje
 
 **Model intelligence (all hosts)** — natural-language query, analysis, and automation against live models.
 
-**Desktop hosts** — read and query models, parameters, and document structure; author and modify where your policy allows, with governed writes (rollback on failure in Revit, single-undo in Rhino). Geospatial context comes from QGIS; asset libraries and rendering-oriented work from Blender.
+**Desktop hosts** — read and query models, parameters, and document structure; author and modify where your policy allows, with governed writes (rollback on failure in Revit and Vectorworks, single-undo in Rhino and Vectorworks). Geospatial context comes from QGIS; asset libraries and rendering-oriented work from Blender.
 
 **openBIM — the full standards trio**
 - **IFC** — open or **federate** models, read/query/author, save; render a **visual snapshot** the AI can see; export **COBie** (FM handover) and **glTF**.
@@ -210,7 +229,7 @@ Any other current or future MCP client connects with the same copy-paste stdio c
 
 1. **Install** — one installer sets up the shared components and every host bridge for the design tools on your machine. Restart any open host (Revit/Archicad/…) after install.
 2. **Activate, in setup** — start your **14-day free trial** (full-featured, all hosts): enter your name and email, then the 6-digit PIN we email you. Or choose **I have a license key**. A floating seat needs no registration, and updates never ask again.
-3. **Connect your AI client** — one click from the Archi Automate **Hub**, or paste the standard MCP stdio config. Restart the client.
+3. **Set up your apps and AI client** — leave **Set up the design apps and AI assistants** ticked in the Windows setup: after the install the Hub sets up what setup found, with no click. Nothing is closed; an open app or assistant loads Archi Automate the next time you start it. Or connect a client from the Hub's **LLMs** page, or paste the standard MCP stdio config. Then ask your assistant to run `archi_check_connection`: a reply that starts with "Connected" means it works.
 4. **Ask away** — open a model, point your AI client at it, and start in natural language.
 
 No PIN email? Check your spam folder, wait 30 seconds and click **Resend PIN**, or **Change email**. No connection? **Retry**, or **Continue without registering**: the install is never blocked. Got a key later? Enter it in the Hub under **License** → **Enter license key**; your key is on your account page at goto.archi.
@@ -224,7 +243,7 @@ Full step-by-step setup, per-client instructions, and troubleshooting are in the
 ## Governance & privacy
 
 - **Writes are policy-gated** — read access is open by default; write operations run only where your policy permits, and are **checked before they run** and **fully audited**. A new installation starts in **Allow changes**; choose Read only or Preview changes on the Hub's Guardrails page whenever you want the AI to look without touching.
-- **"Never delete elements"** — off by default since 27.32. While it is on, the AI cannot delete elements in Archicad, Grasshopper or Forma. A company policy can turn it on for every managed seat, never off. In the other applications the setting does not apply: use Read only or Preview changes to keep changes out.
+- **"Never delete elements"** — off by default since 27.32. While it is on, the AI cannot delete elements in Archicad, Grasshopper, Forma or Vectorworks. A company policy can turn it on for every managed seat, never off. In the other applications the setting does not apply: use Read only or Preview changes to keep changes out.
 - **The Dynamic Bridge has no read-only mode.** Its code runs only in Allow changes; Read only refuses it and Preview changes checks it without running it. Looking the API up works in every mode.
 - **A local control center (the Hub)** monitors every host connection and lets administrators edit guardrails graphically.
 - **Local by default** — scene export, the 3D viewer, and the solar study run entirely on your machine; **no model data is uploaded**. The only optional outbound calls are public open-data lookups for site context (address geocoding and surrounding footprints) — no model data leaves your machine.
