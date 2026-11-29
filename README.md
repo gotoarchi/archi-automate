@@ -14,7 +14,9 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
 [![Version](https://img.shields.io/badge/version-27.45-4d4d4d)](https://goto.archi/ai-for-aec)
 
-**Platforms:** Windows. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
+**Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
+
+**Mac:** Archi Automate for Mac 27.0 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. Download: https://goto.archi/downloads
 
 ---
 
@@ -134,6 +136,8 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **openBIM / IFC** | IFC2x3 · IFC4 · IFC4x1 · IFC4x3 | Headless connector — **no CAD app or host license required** |
 | **Autodesk Forma** | cloud service | **Cloud connector — nothing to install**; browser sign-in |
 | **Autodesk Construction Cloud / BIM 360** | cloud service (US · EMEA) | **Cloud connector — nothing to install**; browser sign-in |
+
+On a Mac (Archi Automate for Mac 27.0, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
 
 openBIM works on IFC exported from **any** authoring tool (Revit, Archicad, Rhino, Tekla, MicroStation, …), independent of vendor.
 
