@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. New in 27.45: the Windows setup also sets up the design apps and AI assistants it finds, with no click after the install; and Vectorworks 2027.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. New in 27.46: the Windows installer also installs Archi's automatic updater, so Archi Automate updates itself on every PC; changes run again in Vectorworks 2026; and Claude Desktop connects through the settings file it reads.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.45-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.46-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
@@ -55,22 +55,21 @@ Renders are AI-generated and labelled as such on their pages. Studies marked "in
 
 ---
 
-## What's new in 27.45
+## What's new in 27.46
 
-- **Set up during the install, on Windows.** Setup's Options page names the design apps and AI assistants it found, under **Set up the design apps and AI assistants** (ticked). When the install succeeds, the Hub opens by itself and sets them all up at once, with no click. No app is ever closed: an app that is open loads Archi Automate the next time you start it. JetBrains is set up by hand, with the steps shown. Windsurf is not set up automatically: connect it from the Hub's **LLMs** page. Untick the option and the Hub opens on its list at Finish; **Set up apps again** is under **Help**.
-- **Uninstall removes only the entries Archi Automate added** to your assistants' settings. Entries you changed or added yourself stay.
-- **Check the connection:** ask your assistant to run `archi_check_connection`. A reply that starts with "Connected" means it works, with no design app open. It also gives the version, your license state, the supported design apps found on your computer and the open sessions.
-- **Vectorworks 2027.** Archi Automate now works in Vectorworks 2027 on Windows, and still in Vectorworks 2026. It finds Vectorworks on any drive, and localised editions (for example Norwegian or German) get the plug-in in the user folder Vectorworks really uses. **Vectorworks users: run the 27.45 installer, or click Retry setup on the Vectorworks card in the Hub, then restart Vectorworks.**
-- **Dialogs no longer hang the connection.** While Vectorworks shows its Home screen or a dialog, the assistant is told to close it and retry, and nothing runs. When it closes, the connection works again without a restart. A change that waited too long to start is dropped, never run late.
-- **One undo step per AI change** in Vectorworks, and a write task that fails is rolled back.
-- **Building blocks** for walls, slabs, hip and gable roofs, and doors and windows cut into walls, each measured after Vectorworks has rebuilt it.
-- **New in Vectorworks:** `vectorworks_api_search` looks up Vectorworks' Python functions in the version you have installed.
-- The Vectorworks workspace step repairs itself after an interruption, and when the activity log is on, every change is recorded when it arrives, so a change that never finished is visible.
-- **Your assistant can now take a picture of the view** in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks to check its work (`archicad_capture_view`, `autocad_capture_view`, `blender_capture_view`, `qgis_capture_view`, `rhino_capture_view`, `sketchup_capture_view`, `unreal_capture_view`, `vectorworks_capture_view`). Your model does not change. Run the 27.45 installer, or click Retry setup on any card in the Hub that shows it, so each app gets its 27.45 plug-in.
+- **Automatic updates on every PC.** The Windows installer now also installs the Archi updater, shared with Archi's other programs. If Archi Automate is the only Archi program on your PC and you installed 27.45 or earlier, it did not update itself: **run the 27.46 installer once** (https://goto.archi/downloads). From then on it updates automatically. Updater 1.1 installs an update all at once: if one file cannot be replaced, it puts the old files back.
+- **Vectorworks 2026: changes from your assistant run.** Each change (`vectorworks_run_write_task`) now runs inside Vectorworks' own Python scripting, as Vectorworks 2027 already did. In 27.44 and 27.45 a change could stop and never finish, and only quitting Vectorworks helped. **After an automatic update, open the Hub with Vectorworks closed: it puts the new plug-in in place by itself.** Close Vectorworks before you run the 27.46 installer.
+- **Claude connects through the file it reads.** Connect on the Hub's **LLMs** page now writes the settings file that the installed Claude app really reads; newer versions of Claude for Windows keep it in a new folder. If the Claude card does not say **Set up** after the update, click **Connect**, then quit Claude from the tray and open it again.
+- **Setup always makes the assistant entry right.** Setup and Connect bring the `archi_automate` entry up to date, also when it points to an older Archi Automate; your other settings stay. "Update needed" is gone. An assistant you disconnected stays disconnected until you click Connect.
+- **Calm Hub states.** Each card gives one calm reason and the next step; red is only for "Not licensed". If an update stopped half-way, the Bridges page and `archi_check_connection` say "Archi Automate is still finishing an update": it completes on its own.
+
+Nothing in 27.46 has been tested live with the 27.46 build yet; every change is covered by automated tests.
 
 ➡️ Setup step by step: [user guide](https://goto.archi/archi-automate-user-guide).
 
 ## Earlier releases
+
+**27.45** — the Windows setup sets up the design apps and AI assistants it finds, with no click after the install; uninstall removes only the entries Archi Automate added; `archi_check_connection`; Vectorworks 2027; your assistant can take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks.
 
 **27.44** — Vectorworks 2026 (preview) set up by the installer, with no menu click in Vectorworks; one plug-in for Rhino 8 and Rhino 9 (Grasshopper 1 tools work in Rhino 9; Grasshopper 2 is not supported); a Mistral Vibe card; separate Claude and Claude Code cards, with the exact steps after Connect.
 

@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.45**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.46**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -97,6 +97,7 @@ Tekla and Tekla Structures are trademarks of Trimble. Archi Automate is independ
 - Read and query document data; create and delete elements; export the scene for downstream simulation; save to a new file.
 - Governed automation, with reads and writes dispatched so long queries never block interactive work.
 - **One undo step per AI change**, and a write task that fails is rolled back (since 27.45).
+- Write tasks run in Vectorworks' own Python scripting context in Vectorworks 2026 too, as in 2027 (since 27.46).
 - **Building blocks** for walls, slabs, hip and gable roofs, and doors and windows cut into walls, each measured after Vectorworks has rebuilt it (since 27.45).
 - **API search** of the installed version's Python reference, and **view capture** so the AI sees the drawing (since 27.45).
 - While Vectorworks shows its Home screen or a dialog, nothing runs and the AI is told so; the connection recovers when it closes. Any install drive; localised editions use their own user folder (since 27.45).
