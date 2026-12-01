@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.48**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.49**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -126,7 +126,7 @@ Tekla and Tekla Structures are trademarks of Trimble. Archi Automate is independ
 Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. Archi Automate is independent and is not affiliated with or endorsed by Epic Games.
 
 ## FEM-Design 23 / 24 / 25 (preview, since 27.48)
-- Build or change a structural model in C# on a copy, or open a copy of a `.str` / `.struxml` file; linear static analysis of all load cases and combinations, steel design check, results with units (bar forces and displacements, nodal displacements, steel utilisation), FEM-Design's own pictures, and scene export to the viewer. Your own file is never opened or changed. Not in the preview: modal analysis, concrete and timber design, shell internal-force tables. Results are preliminary: a qualified engineer checks them.
+- Build or change a structural model in C# on a copy, or open a copy of a `.str` / `.struxml` file; linear static analysis of all load cases and combinations, steel design check, results with units (bar forces and displacements, nodal displacements, steel utilisation), FEM-Design's own pictures, and scene export to the viewer. Your own file is never opened or changed. Every bar FEM-Design drops is named, and each change starts from FEM-Design's own section and material libraries (since 27.49). Not in the preview: modal analysis, concrete and timber design, shell internal-force tables. Results are preliminary: a qualified engineer checks them.
 
 ## openBIM / IFC (no CAD app required)
 **IFC**
@@ -260,7 +260,7 @@ inside your agent — with a price before you spend and a provenance record afte
 ## Compatibility
 - **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; steps to set up JetBrains AI Assistant by hand.
 - **Recommended models** for reliable AI-composed automation: Claude Opus-class High or better; GPT-5.5 High or better.
-- **Mac:** Archi Automate for Mac 27.0, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
+- **Mac:** Archi Automate for Mac 27.1, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
 - **Platform:** Windows and Mac. The cloud connectors — Forma and Construction Cloud / BIM 360 — need only an internet connection and an Autodesk account.
 
 See https://goto.archi/ai-for-aec for the full overview and a 14-day free trial.
