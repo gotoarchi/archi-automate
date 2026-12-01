@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. New in 27.46: the Windows installer also installs Archi's automatic updater, so Archi Automate updates itself on every PC; changes run again in Vectorworks 2026; and Claude Desktop connects through the settings file it reads.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. New in 27.48: FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs a linear static analysis and a steel design check, and reads the results.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.46-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.48-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
@@ -55,19 +55,21 @@ Renders are AI-generated and labelled as such on their pages. Studies marked "in
 
 ---
 
-## What's new in 27.46
+## What's new in 27.48
 
-- **Automatic updates on every PC.** The Windows installer now also installs the Archi updater, shared with Archi's other programs. If Archi Automate is the only Archi program on your PC and you installed 27.45 or earlier, it did not update itself: **run the 27.46 installer once** (https://goto.archi/downloads). From then on it updates automatically. Updater 1.1 installs an update all at once: if one file cannot be replaced, it puts the old files back.
-- **Vectorworks 2026: changes from your assistant run.** Each change (`vectorworks_run_write_task`) now runs inside Vectorworks' own Python scripting, as Vectorworks 2027 already did. In 27.44 and 27.45 a change could stop and never finish, and only quitting Vectorworks helped. **After an automatic update, open the Hub with Vectorworks closed: it puts the new plug-in in place by itself.** Close Vectorworks before you run the 27.46 installer.
-- **Claude connects through the file it reads.** Connect on the Hub's **LLMs** page now writes the settings file that the installed Claude app really reads; newer versions of Claude for Windows keep it in a new folder. If the Claude card does not say **Set up** after the update, click **Connect**, then quit Claude from the tray and open it again.
-- **Setup always makes the assistant entry right.** Setup and Connect bring the `archi_automate` entry up to date, also when it points to an older Archi Automate; your other settings stay. "Update needed" is gone. An assistant you disconnected stays disconnected until you click Connect.
-- **Calm Hub states.** Each card gives one calm reason and the next step; red is only for "Not licensed". If an update stopped half-way, the Bridges page and `archi_check_connection` say "Archi Automate is still finishing an update": it completes on its own.
+- **FEM-Design (StruSoft), as a preview.** FEM-Design 23, 24 and 25 (tested on 25.01.001, 24.00.005 and 23.00.007). Your assistant builds or changes a model in C# on a copy (bars, slabs, walls, supports, point, line, surface and moment loads, load cases, combinations and load groups), or opens a copy of a `.str` or `.struxml` file. It runs a linear static analysis of all load cases and combinations and a steel design check, and reads the results with their units: bar internal forces and displacements, nodal displacements and steel utilisation. It shows FEM-Design's own pictures of the model, the deformed shape, moments and utilisation, and exports the scene to the Archi Automate viewer. Tools: `femdesign_*`.
+- **Your file stays as it is.** Your own model file is never opened or changed: the work is done on copies. FEM-Design is shown on your desktop while it works; turn off **Show FEM-Design while it works** on its Hub card and it runs out of sight.
+- **Example.** A 12 m IPE 400 portal beam fails the steel design check at 232 % (lateral-torsional buckling). Purlins on the top flange alone leave it at 232 %; with fly braces at the first purlin on each side it passes at 53 %.
+- **Not in the preview:** eigenfrequency (modal) analysis, concrete and timber design, and shell internal-force tables.
+- Corrected third-party licence notices for the FemDesign.Core SDK (MIT).
 
-Nothing in 27.46 has been tested live with the 27.46 build yet; every change is covered by automated tests.
+Results are preliminary: a qualified engineer checks the model, the loads and the results.
 
 ➡️ Setup step by step: [user guide](https://goto.archi/archi-automate-user-guide).
 
 ## Earlier releases
+
+**27.46** — the Windows installer also installs Archi's automatic updater (if you installed 27.45 or earlier and Archi Automate is your only Archi program, run the 27.46 installer once); changes run again in Vectorworks 2026; Claude Desktop connects through the settings file it reads; calm Hub states.
 
 **27.45** — the Windows setup sets up the design apps and AI assistants it finds, with no click after the install; uninstall removes only the entries Archi Automate added; `archi_check_connection`; Vectorworks 2027; your assistant can take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks.
 
@@ -103,7 +105,7 @@ Tekla and Tekla Structures are trademarks of Trimble. Unreal and Unreal Engine a
 
 ## What it does
 
-Archi Automate exposes your design tools to any MCP-capable AI client through a single server. Tools are namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, which are the same for every application, image-generation tools (`render_*`, `provider_*`) and a cross-host discovery tool, so the AI can see and act on every open model at once.
+Archi Automate exposes your design tools to any MCP-capable AI client through a single server. Tools are namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, which are the same for every application, image-generation tools (`render_*`, `provider_*`) and a cross-host discovery tool, so the AI can see and act on every open model at once.
 
 - **Ask questions in plain language** — "How many fire-rated doors are on level 3?", "List elements missing a type mark", "Summarize this IFC's spatial structure."
 - **Automate modeling and documentation** — drive repetitive or multi-step tasks the AI composes for you across the host's capabilities.
@@ -132,6 +134,7 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **Blender** | current releases | Python add-on |
 | **QGIS** | current releases | Python plug-in |
 | **Unreal Engine** | tested with 5.8 | Engine plug-in, editor only, through Epic's Python Editor Script Plugin |
+| **StruSoft FEM-Design** (preview) | 23, 24, 25 | Works on copies of your model; FEM-Design shown while it works, or out of sight |
 | **openBIM / IFC** | IFC2x3 · IFC4 · IFC4x1 · IFC4x3 | Headless connector — **no CAD app or host license required** |
 | **Autodesk Forma** | cloud service | **Cloud connector — nothing to install**; browser sign-in |
 | **Autodesk Construction Cloud / BIM 360** | cloud service (US · EMEA) | **Cloud connector — nothing to install**; browser sign-in |
@@ -279,4 +282,4 @@ Archi Automate is built by **Archi (Archi Systems AS)**, Oslo, Norway — makers
 
 **Note:** Archi Automate is **commercial software**. This repository is the official **integration and documentation** hub — it does not contain the product source. Questions, setup help, and issue reports are welcome via [Issues](../../issues) or https://goto.archi.
 
-© Archi Systems AS. "Archi" and "Archi Automate" are trademarks of Archi Systems AS. Revit, AutoCAD, Forma, Autodesk Construction Cloud, BIM 360, Archicad, Rhino, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, Claude, GPT, Gemini, and other names are trademarks of their respective owners. Tekla and Tekla Structures are trademarks of Trimble. Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. Archi Automate is independent and is not affiliated with or endorsed by Trimble or Epic Games.
+© Archi Systems AS. "Archi" and "Archi Automate" are trademarks of Archi Systems AS. Revit, AutoCAD, Forma, Autodesk Construction Cloud, BIM 360, Archicad, Rhino, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, Claude, GPT, Gemini, and other names are trademarks of their respective owners. Tekla and Tekla Structures are trademarks of Trimble. Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. Archi Automate is independent and is not affiliated with or endorsed by Trimble or Epic Games.

@@ -1,8 +1,8 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.46**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.48**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
-All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
+All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
 ---
 
@@ -124,6 +124,9 @@ Tekla and Tekla Structures are trademarks of Trimble. Archi Automate is independ
 - **Limits.** "Never delete elements" does not apply in Unreal Engine; use Read only or Preview changes to keep changes out. Imports cannot be previewed or undone. The AI does not save, open or switch levels; you save. Changes are refused while Play In Editor runs.
 
 Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. Archi Automate is independent and is not affiliated with or endorsed by Epic Games.
+
+## FEM-Design 23 / 24 / 25 (preview, since 27.48)
+- Build or change a structural model in C# on a copy, or open a copy of a `.str` / `.struxml` file; linear static analysis of all load cases and combinations, steel design check, results with units (bar forces and displacements, nodal displacements, steel utilisation), FEM-Design's own pictures, and scene export to the viewer. Your own file is never opened or changed. Not in the preview: modal analysis, concrete and timber design, shell internal-force tables. Results are preliminary: a qualified engineer checks them.
 
 ## openBIM / IFC (no CAD app required)
 **IFC**
