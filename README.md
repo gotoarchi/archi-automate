@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview since 27.48: your assistant builds or changes a structural model, runs a linear static analysis and a steel design check, and reads the results. New in 27.49: every bar FEM-Design drops is named.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.52: Vectorworks setup works on German and other localised editions.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.49-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.52-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
@@ -54,6 +54,21 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.52
+
+- **Vectorworks setup on German and other localised editions.** On the German edition of Vectorworks (and others that translate their folder names), setup could say that the Vectorworks user folder could not be found, although it was in use. Setup recognised the folder only by its English `Settings` folder; German Vectorworks calls it `Einstellungen`. Now setup reads the user folder Vectorworks itself records for your Windows account, so it finds it in every language and also when you moved it in Vectorworks' preferences. Without that record, it looks for `Vectorworks Preferences.xml` in the settings folder, whatever it is called. Year folders of Vectorworks versions Archi Automate does not support (for example 2024 or 2025) no longer make setup fail. If your user folder is on a network or removable drive, setup says so.
+
+## What's new in 27.51
+
+- **Archi's automatic updater 1.2.** The updater reads the signed-in user's licence key when it asks whether an update may be installed, so desktop codes and floating licences get the updates their licence allows. The same updater ships with every Archi program.
+
+## What's new in 27.50
+
+- **FEM-Design: everything its API offers.** Your assistant can run every analysis your FEM-Design version offers through its API (static, second order, stability and imperfections, eigenfrequencies, construction stages, seismic and dynamic analyses, footfall, bedding, max of load groups), the steel, timber and concrete design modules with FEM-Design's own options, and read every result table FEM-Design's API can list. `femdesign_list_result_tables` shows what your version offers. A change your assistant makes can use FEM-Design's whole API.
+- **No fixed time limit.** Up to 27.49 a step stopped after 2 minutes and an analysis or design after 15 minutes. Now a job runs as long as FEM-Design keeps working, and stops only after 10 minutes without any sign of work, so large models finish. Your assistant can still set a fixed limit.
+- **Save the model.** `femdesign_save_model` saves the current model to a `.str` (with results) or `.struxml` file in a folder you name.
+- FEM-Design reports its own design warnings in the reply.
 
 ## What's new in 27.49
 
