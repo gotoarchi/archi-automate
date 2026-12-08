@@ -260,7 +260,7 @@ inside your agent — with a price before you spend and a provenance record afte
 ## Compatibility
 - **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; steps to set up JetBrains AI Assistant by hand.
 - **Recommended models** for reliable AI-composed automation: Claude Opus-class High or better; GPT-5.5 High or better.
-- **Mac:** Archi Automate for Mac 27.1, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
+- **Mac:** Archi Automate for Mac 27.2, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
 - **Platform:** Windows and Mac. The cloud connectors — Forma and Construction Cloud / BIM 360 — need only an internet connection and an Autodesk account.
 
 See https://goto.archi/ai-for-aec for the full overview and a 14-day free trial.

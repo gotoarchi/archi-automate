@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.52: Vectorworks setup works on German and other localised editions.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.53: setup offers an AI app when you have none, on Windows and in the Hub of Archi Automate for Mac 27.2.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,11 +12,11 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.52-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.53-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
-**Mac:** Archi Automate for Mac 27.1 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. Download: https://goto.archi/downloads
+**Mac:** Archi Automate for Mac 27.2 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
 
 ---
 
@@ -54,6 +54,13 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.53
+
+- **Setup offers an AI app when it finds none (Windows).** The setup shows Claude, ChatGPT and Mistral Vibe; Claude is chosen by default, and the click on **Install with Claude** is the consent. The Archi Automate installer runs first, then the chosen app's settings are written, then the AI app installs, silently and per user (Claude from winget or Anthropic's own download, checked for Anthropic's signature; ChatGPT from the Microsoft Store; Mistral Vibe opens Mistral's download page). If an app cannot be installed, setup opens the vendor's page instead. The Hub then opens with one step, "Open Claude and sign in", and a first prompt to copy: it asks your assistant to check the connection and name the design apps found on your computer. Set `ARCHI_NO_AI_APP_OFFER=1` to turn the offer off.
+- **Claude Desktop in Chat mode, and the Code tab.** Claude Desktop's Chat mode gets the tools from Claude's settings file. The Code tab reads Claude Code's own file, which exists once the Code tab has been opened; the Hub adds Archi Automate to it then, and never re-adds it after you removed it.
+- **ChatGPT runs read-only tools without an approval block.** 78 audited read-only tools (sessions, documents, ping, check connection, collect elements, parameters, API search and status reads) are now marked read-only, so ChatGPT no longer asks for approval before listing your Revit sessions. Tools that can change something, or start FEM-Design, are not marked.
+- **Archi Automate for Mac 27.2.** The Hub opened by the installer first offers an AI app, then sets up your design programs. **Get Claude** downloads Claude from Anthropic, checks that Anthropic signed it and Apple notarised it, and puts it in Applications, with Archi Automate already in its settings: sign in, and the Hub moves on by itself. ChatGPT and Mistral Vibe are offered too, and **Skip for now** goes straight to your design programs. The programs and versions are those of 27.1. To move from 27.1, download the new installer and open it.
 
 ## What's new in 27.52
 
@@ -159,7 +166,7 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **Autodesk Forma** | cloud service | **Cloud connector — nothing to install**; browser sign-in |
 | **Autodesk Construction Cloud / BIM 360** | cloud service (US · EMEA) | **Cloud connector — nothing to install**; browser sign-in |
 
-On a Mac (Archi Automate for Mac 27.1, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
+On a Mac (Archi Automate for Mac 27.2, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
 
 openBIM works on IFC exported from **any** authoring tool (Revit, Archicad, Rhino, Tekla, MicroStation, …), independent of vendor.
 
@@ -255,7 +262,7 @@ Any other current or future MCP client connects with the same copy-paste stdio c
 
 1. **Install** — one installer sets up the shared components and every host bridge for the design tools on your machine. Restart any open host (Revit/Archicad/…) after install.
 2. **Activate, in setup** — start your **14-day free trial** (full-featured, all hosts): enter your name and email, then the 6-digit PIN we email you. Or choose **I have a license key**. A floating seat needs no registration, and updates never ask again.
-3. **Set up your apps and AI client** — leave **Set up the design apps and AI assistants** ticked in the Windows setup: after the install the Hub sets up what setup found, with no click. Nothing is closed; an open app or assistant loads Archi Automate the next time you start it. Or connect a client from the Hub's **LLMs** page, or paste the standard MCP stdio config. Then ask your assistant to run `archi_check_connection`: a reply that starts with "Connected" means it works.
+3. **Set up your apps and AI client** — if you have no AI app yet, the Windows setup offers Claude, ChatGPT and Mistral Vibe; leave **Set up the design apps and AI assistants** ticked in the Windows setup: after the install the Hub sets up what setup found, with no click. Nothing is closed; an open app or assistant loads Archi Automate the next time you start it. Or connect a client from the Hub's **LLMs** page, or paste the standard MCP stdio config. Then ask your assistant to run `archi_check_connection`: a reply that starts with "Connected" means it works.
 4. **Ask away** — open a model, point your AI client at it, and start in natural language.
 
 No PIN email? Check your spam folder, wait 30 seconds and click **Resend PIN**, or **Change email**. No connection? **Retry**, or **Continue without registering**: the install is never blocked. Got a key later? Enter it in the Hub under **License** → **Enter license key**; your key is on your account page at goto.archi.
