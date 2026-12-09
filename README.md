@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.53: setup offers an AI app when you have none, on Windows and in the Hub of Archi Automate for Mac 27.2.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.54: 8K renders and real masks with Google's Nano Banana 3, on Windows and in Archi Automate for Mac 27.3.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,11 +12,11 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.53-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.54-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
-**Mac:** Archi Automate for Mac 27.2 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
+**Mac:** Archi Automate for Mac 27.3 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
 
 ---
 
@@ -54,6 +54,16 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.54
+
+- **8K renders with Google's Nano Banana 3.** Choose `google/gemini-nano-banana-3` in `render_view`, `render_mask` or `render_estimate`, and a render from your model can come back at 8K (10880 × 6120 at 16:9), as a JPEG, for about $0.35 an image (4K costs about $0.12). Nano Banana 3 is opt-in: the default render model stays OpenAI GPT Image 2.5 Sunburst.
+- **Real masks.** Nano Banana 3 receives your mask as a mask, not as a written instruction. Measured: the area outside the mask changes by 0.2–0.5 levels on average.
+- **Transparent backgrounds and previews.** `background: "transparent"` returns a PNG with its alpha channel. 4K and 8K results too large to decode get a 512 px preview, so your assistant can see what it made. `render_raw_schema` has Nano Banana 3 recipes (layers, text, upscale task, 8K).
+- **A saved 4K policy allows 8K.** A company policy that says `maxImageSize "4K"` now allows 8K; 2K, 1K and 512 stay real limits, and the monthly budget is the cost guard. New policies default to 8K.
+- **Archi Automate for Mac 27.3** has the same render code: Nano Banana 3, the 8K tier, real masks and transparent backgrounds. Its scope is unchanged from 27.2.
+
+Limits: Google refuses Nano Banana 3 masked edits above 2K (make the edit at 2K, then enlarge); Nano Banana 3's upscale task is reached through `render_raw_call`, not yet `render_upscale`; the Topaz upscale estimate is low above 24 MP, and the ledger records the metered price.
 
 ## What's new in 27.53
 
@@ -166,7 +176,7 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **Autodesk Forma** | cloud service | **Cloud connector — nothing to install**; browser sign-in |
 | **Autodesk Construction Cloud / BIM 360** | cloud service (US · EMEA) | **Cloud connector — nothing to install**; browser sign-in |
 
-On a Mac (Archi Automate for Mac 27.2, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
+On a Mac (Archi Automate for Mac 27.3, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
 
 openBIM works on IFC exported from **any** authoring tool (Revit, Archicad, Rhino, Tekla, MicroStation, …), independent of vendor.
 

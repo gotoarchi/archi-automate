@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.53**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.54**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -220,6 +220,24 @@ inside your agent — with a price before you spend and a provenance record afte
 | Inpaint | a mask | Only the masked area regenerated; the rest untouched. |
 | Upscale | an existing image | The same image, 2x or 4x larger. |
 
+**Nano Banana 3 and 8K (since 27.54)**
+- Google's **Nano Banana 3** (`google/gemini-nano-banana-3`) in `render_view`, `render_mask` and
+  `render_estimate`. It is opt-in: the default render model stays OpenAI GPT Image 2.5 Sunburst.
+- An **8K** size tier (10880 × 6120 at 16:9), about $0.35 an image; 8K comes back as a JPEG, not a PNG.
+  4K costs about $0.12.
+- **Real masks**: the mask is sent as a mask, not as a written instruction; measured, the area outside
+  it changes by 0.2–0.5 levels on average. Google refuses masked edits above 2K: edit at 2K, then enlarge.
+- **Transparent backgrounds** (`background: "transparent"`, a PNG with its alpha channel), and a 512 px
+  preview for 4K and 8K results too large to decode, so the assistant can see what it made.
+- `render_raw_schema` answers for Google's Interactions API, with Nano Banana 3 recipes (layers, text,
+  upscale task, 8K). The upscale task (2K to 8K) is reached through `render_raw_call`, not yet
+  `render_upscale`.
+- A company policy saved with `maxImageSize "4K"` allows 8K; 2K, 1K and 512 stay real limits, and the
+  monthly budget is the cost guard. An image Google billed for but that could not be read is still
+  recorded against the monthly budget.
+- The Topaz upscale estimate is a flat $0.08; above 24 MP output fal bills more (an 8K Topaz upscale
+  was metered at $2.56), and the ledger records the metered price.
+
 **Providers — your account, your keys**
 - **Google** (Gemini image models), **OpenAI**, **Black Forest Labs** (FLUX) and **fal.ai** (ControlNet,
   upscalers, segmentation-based masks, preprocessors).
@@ -268,7 +286,7 @@ inside your agent — with a price before you spend and a provenance record afte
 ## Compatibility
 - **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; steps to set up JetBrains AI Assistant by hand.
 - **Recommended models** for reliable AI-composed automation: Claude Opus-class High or better; GPT-5.5 High or better.
-- **Mac:** Archi Automate for Mac 27.2, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
+- **Mac:** Archi Automate for Mac 27.3, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
 - **AI app:** when setup finds none on Windows, it offers Claude (recommended), ChatGPT or Mistral Vibe and installs your choice after Archi Automate (since 27.53). In ChatGPT, 78 read-only tools run without an approval block, and changes still ask (since 27.53).
 - **Platform:** Windows and Mac. The cloud connectors — Forma and Construction Cloud / BIM 360 — need only an internet connection and an Autodesk account.
 
