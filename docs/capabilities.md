@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.54**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.56**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -277,6 +277,8 @@ inside your agent — with a price before you spend and a provenance record afte
 ## Simulation & visualization (cross-host)
 - **Scene Contract** — IFC, Revit, Rhino and Forma export the same portable scene, so everything downstream behaves identically regardless of source tool.
 - **Local 3D viewer** — the AI launches and drives it (layers, time, colormap, camera, selection) and captures a PNG to "see" the result. Fully local.
+- **Study views (since 27.56)** — results open as studies: a thermal section or a 3D detail cut at a movable plane, maps with the outlines of the surrounding buildings, and an acoustics room plan with an octave chart. `viewer_capture` saves them as SVG and PNG figures, each with a figure record (results file and hash, method, assumptions, validation status).
+- **Thermal bridges (since 27.56)** — `sim_envelope` computes ψ, χ and f_Rsi for 2D sections and 3D details of a construction detail, fast or refined. It follows the ISO 10211 method; every result says "ISO 10211 Annex C validation not run".
 - **Solar-access (sun) study** — offline, no network; hours of direct sun per element over a date/time window, computed from the model's own geometry.
 - **Site context** — geocode an address and pull surrounding building footprints from public open data into a context massing.
 - **AR export** — export to **USDZ** (Apple AR Quick Look) and glTF.
@@ -286,7 +288,7 @@ inside your agent — with a price before you spend and a provenance record afte
 ## Compatibility
 - **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; steps to set up JetBrains AI Assistant by hand.
 - **Recommended models** for reliable AI-composed automation: Claude Opus-class High or better; GPT-5.5 High or better.
-- **Mac:** Archi Automate for Mac 27.3, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
+- **Mac:** Archi Automate for Mac 27.5, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
 - **AI app:** when setup finds none on Windows, it offers Claude (recommended), ChatGPT or Mistral Vibe and installs your choice after Archi Automate (since 27.53). In ChatGPT, 78 read-only tools run without an approval block, and changes still ask (since 27.53).
 - **Platform:** Windows and Mac. The cloud connectors — Forma and Construction Cloud / BIM 360 — need only an internet connection and an Autodesk account.
 

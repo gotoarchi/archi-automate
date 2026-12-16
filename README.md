@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.54: 8K renders and real masks with Google's Nano Banana 3, on Windows and in Archi Automate for Mac 27.3.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.56: thermal bridges from a construction detail, and results that open as studies in the viewer, on Windows.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,11 +12,11 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.54-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.56-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
-**Mac:** Archi Automate for Mac 27.3 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
+**Mac:** Archi Automate for Mac 27.5 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
 
 ---
 
@@ -54,6 +54,18 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.56
+
+- **Thermal bridges (`sim_envelope`).** Describe a construction detail (its materials and the inside and outside conditions) and get the linear and point thermal transmittances ψ and χ, and the temperature factor f_Rsi at the coldest inside point. For 2D sections and 3D details, fast or refined; a refined run is checked against a coarser one. The solver follows the ISO 10211 method; the Annex C reference cases have not been run yet, and every result says "ISO 10211 Annex C validation not run".
+- **Results open as studies in the viewer**, on the view that suits the data: a thermal section (materials, temperature bands, isotherms, the coldest point, ψ and f_Rsi) or a 3D detail cut open at a plane you can move, with optional heat-flow arrows; outdoor comfort (UTCI), water, solar, glare and reflection maps with the outlines of the buildings around them, a north arrow and a scale bar; and for acoustics a room plan coloured by each room's verdict, with an octave chart of the chosen room.
+- **Figures from `viewer_capture`.** Study views capture as SVG (with real text) and PNG, up to 4 pages, each with a figure record: the results file and its hash, run, field, unit, range, method, assumptions, credits, validation status and app version.
+- **Fixes.** A roof's value is now the mean over all its cells (before, it was understated); reflection runs are much faster on many cores and report progress; compared options share one colour scale; class fields such as daylight bands get a stepped legend. `ifc_job_status` replies are capped at 256 KiB; larger results stay in their files.
+- **Run the 27.56 installer** with the host applications closed: the add-ins inside the host applications changed, and the automatic update does not replace them.
+- **27.55** made Archicad more patient: a command Archicad has not answered within 30 seconds is reported as possibly still running, not as failed; nothing is sent to a busy Archicad; the connection stays up while Archicad is busy; Teamwork release calls never open a dialog, and a refused edit names who holds the element or says a group is the cause.
+- **Archi Automate for Mac 27.5** has the Archicad changes of 27.55, and BCF and PDF import and export accept Mac paths. **Mac 27.4** finds Vectorworks installed in a folder with a language tag (such as Vectorworks 2026 NL), and the Hub's Refresh scans again. The 27.56 changes are for Windows; the Mac version stays 27.5.
+
+Limits: reflection receptors are not drawn in the 3D view (the map shows them); the study panel on screen shows page 1 of a figure record (captures have every page). The study views are covered by automated tests; not yet checked on a live project.
 
 ## What's new in 27.54
 
@@ -176,7 +188,7 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **Autodesk Forma** | cloud service | **Cloud connector — nothing to install**; browser sign-in |
 | **Autodesk Construction Cloud / BIM 360** | cloud service (US · EMEA) | **Cloud connector — nothing to install**; browser sign-in |
 
-On a Mac (Archi Automate for Mac 27.3, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
+On a Mac (Archi Automate for Mac 27.5, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
 
 openBIM works on IFC exported from **any** authoring tool (Revit, Archicad, Rhino, Tekla, MicroStation, …), independent of vendor.
 
