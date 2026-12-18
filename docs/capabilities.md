@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.56**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.58**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -157,7 +157,7 @@ Your assistant can use everything FEM-Design's API offers, on a copy: your own f
 - **Clash detection** — geometric, federation-aware.
 - **Quantity take-off.**
 - **Classification authoring** — Uniclass / OmniClass / bSDD.
-- **Embodied-carbon estimation** — EN 15978 / EN 15804 (A1–A3, optional whole-life), with open EPD data.
+- **Embodied-carbon estimation** — EN 15978 / EN 15804 (A1–A3, optional whole-life), with open EPD data; Finnish, Swedish and Norwegian sources since 27.57, with module D reported separately from the total.
 
 ## Autodesk Forma (cloud — nothing to install)
 The first **cloud host**: there is no add-in, no local application and no host licence on your machine. You sign in to Autodesk from your own browser and register the Forma project you want to work with.
@@ -279,6 +279,12 @@ inside your agent — with a price before you spend and a provenance record afte
 - **Local 3D viewer** — the AI launches and drives it (layers, time, colormap, camera, selection) and captures a PNG to "see" the result. Fully local.
 - **Study views (since 27.56)** — results open as studies: a thermal section or a 3D detail cut at a movable plane, maps with the outlines of the surrounding buildings, and an acoustics room plan with an octave chart. `viewer_capture` saves them as SVG and PNG figures, each with a figure record (results file and hash, method, assumptions, validation status).
 - **Thermal bridges (since 27.56)** — `sim_envelope` computes ψ, χ and f_Rsi for 2D sections and 3D details of a construction detail, fast or refined. It follows the ISO 10211 method; every result says "ISO 10211 Annex C validation not run".
+- **Option differences (since 27.57)** — run a whole-building facade study for two options and the viewer shows B − A as a map and on the model; changes too small to be meaningful show as "No change".
+- **Surface water and rainwater tanks (since 27.57)** — `sim_water` screens where the water of a heavy rain collects and how deep it gets, and compares tank sizes. A screening estimate, not a flood risk assessment.
+- **Heating loads per room (since 27.58)** — `sim_heating_load` gives W and W/m² per room, set out the way EN 12831-1 sets it out, with ψ and χ from envelope results; coefficients from published secondary sources, not checked against the standard text.
+- **Natural ventilation (since 27.58)** — `sim_airflow`, steady or hourly from a weather file: the flow through each opening, the air changes in each room and whether the balance closes. The standard check is not run.
+- **PV array layout (since 27.58)** — `pv.array` on `sim_facade` lays out modules on roofs and facades, with rows spaced for winter noon, exclusions kept clear and the shading loss counted.
+- **Electric lighting (since 27.58)** — `sim_lighting`: a lux grid, the maintained average Em, the minimum and U0 against your target, with luminaires from IES files; borderline verdicts are marked.
 - **Solar-access (sun) study** — offline, no network; hours of direct sun per element over a date/time window, computed from the model's own geometry.
 - **Site context** — geocode an address and pull surrounding building footprints from public open data into a context massing.
 - **AR export** — export to **USDZ** (Apple AR Quick Look) and glTF.

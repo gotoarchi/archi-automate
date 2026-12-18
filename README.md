@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.56: thermal bridges from a construction detail, and results that open as studies in the viewer, on Windows.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.58: heating loads per room, natural ventilation, PV array layout and electric lighting, on Windows.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.56-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.58-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
@@ -54,6 +54,27 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.58
+
+- **Heating loads per room (`sim_heating_load`).** The design heat load of each room in W and W/m², set out the way EN 12831-1 sets it out: heat lost through each element and thermal bridge, heat lost to ventilation and air leakage, and an optional heat-up allowance, with the building total. The thermal bridge values (ψ and χ) can come from your envelope study results. No national annex value is assumed: you give the design temperatures and the other inputs, each with its source. The coefficients come from published secondary sources; they have not been checked against the standard text, and every result says so.
+- **Natural ventilation (`sim_airflow`).** Do these openings ventilate the rooms enough, and which way does the air go? The rooms are modelled as a pressure network; windows and doors carry air both ways, and cracks, ducts and stacks are included. Steady mode (one wind and temperature condition) runs at once; hourly mode (a period from a weather file) runs as a background job. You get the flow through each opening, the air changes in each room and whether the air balance closes. The standard check is not run.
+- **PV array layout (`pv.array` on `sim_facade`).** Places real modules on roofs and facades and works out what they produce: rows spaced so that one row does not shade the next at winter noon, modules kept clear of exclusions and openings, and the cost of shading counted. If the winter sun runs along the roof, a row's shadow never ends; the layout is then refused with a clear message, so give the row spacing yourself.
+- **Electric lighting (`sim_lighting`).** A lux grid on the work plane, the maintained average Em, the minimum and the uniformity U0, each checked against the target you give, with luminaires from their photometric (IES) files and the room's reflected light included. A verdict within the known accuracy limit of the calculation is marked borderline, with a warning; the lux values are not changed.
+- **Openings inside an envelope study.** An envelope study can hold voids, such as an opening in a wall or a cavity, each with its own environment, and a new guard checks the f_Rsi temperature factor on the inside surface.
+- **Room acoustics (`sim_acoustics`, method `geometric`)**, a first study: EDT, T20 and T30 per octave band, C50, C80 and D50, and the paths of possible echoes; STI and bands without enough data are withheld.
+
+These simulations follow published methods; their standard checks are marked not run unless the result says otherwise. Read the limits and the withheld values in each result. 27.58 is for Windows; the Mac version is not changed.
+
+## What's new in 27.57
+
+- **Differences between two options.** Run a whole-building facade study for option A, then for option B with `compareWith` set to A's results: the viewer shows B − A as a map and as colours on the model. Changes too small to be meaningful show as "No change"; points without a match show as no data, never as zero.
+- **Water (`sim_water`).** See where the water of a heavy rain collects, how deep it gets and when it arrives, as a map with playback, and compare rainwater tank sizes. Every cloudburst result says it is a screening estimate, not a flood risk assessment.
+- **Wind statistics from an EPW weather file** in `wind_climate`, with no account and no internet: comfort classes only, as a weather file has no rare storms.
+- **Carbon data for Finland, Sweden and Norway** with `epdSource="auto"` in `ifc_carbon_estimate` (Norway needs your own EPD-Global licence; the Swedish and Norwegian connections are tested with sample data only); the built-in factors stay the default. **Carbon totals can change:** benefits beyond the building's life (module D) are now reported separately from the total, and materials set only on the type now count; run both options again before you compare them.
+- Fast mode no longer reports a shading effect on daylight. Scripts that read `sim_climate` replies directly: the `_kh` names are gone (read `_k_h`), and `weeks` is now an object.
+
+The 27.57 changes are covered by automated tests; not yet checked on a live project.
 
 ## What's new in 27.56
 
