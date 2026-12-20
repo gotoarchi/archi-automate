@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.58**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.60**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -155,7 +155,7 @@ Your assistant can use everything FEM-Design's API offers, on a copy: your own f
 
 **Analysis & sustainability**
 - **Clash detection** — geometric, federation-aware.
-- **Quantity take-off.**
+- **Quantity take-off** — since 27.59 also room areas and volumes from IFC spaces, per storey and for the building.
 - **Classification authoring** — Uniclass / OmniClass / bSDD.
 - **Embodied-carbon estimation** — EN 15978 / EN 15804 (A1–A3, optional whole-life), with open EPD data; Finnish, Swedish and Norwegian sources since 27.57, with module D reported separately from the total.
 
@@ -283,8 +283,15 @@ inside your agent — with a price before you spend and a provenance record afte
 - **Surface water and rainwater tanks (since 27.57)** — `sim_water` screens where the water of a heavy rain collects and how deep it gets, and compares tank sizes. A screening estimate, not a flood risk assessment.
 - **Heating loads per room (since 27.58)** — `sim_heating_load` gives W and W/m² per room, set out the way EN 12831-1 sets it out, with ψ and χ from envelope results; coefficients from published secondary sources, not checked against the standard text.
 - **Natural ventilation (since 27.58)** — `sim_airflow`, steady or hourly from a weather file: the flow through each opening, the air changes in each room and whether the balance closes. The standard check is not run.
-- **PV array layout (since 27.58)** — `pv.array` on `sim_facade` lays out modules on roofs and facades, with rows spaced for winter noon, exclusions kept clear and the shading loss counted.
+- **PV array layout (since 27.58)** — `pv.array` on `sim_facade` lays out modules on roofs and facades, with rows spaced for winter noon, exclusions kept clear and the shading loss counted. Since 27.60 the yield includes reflection at the module glass and the lower efficiency in weak light; before, it read about 4 to 8 % high.
 - **Electric lighting (since 27.58)** — `sim_lighting`: a lux grid, the maintained average Em, the minimum and U0 against your target, with luminaires from IES files; borderline verdicts are marked.
+- **Road noise (since 27.59)** — `sim_noise`: noise maps on the site, levels at the facades, and the sound insulation of a facade against an indoor target. Road emission values checked against the published EU directive table; the other coefficients come from published secondary sources, not checked against the standard text.
+- **U-values and moisture (since 27.60)** — `sim_envelope` compares up to 12 build-ups (walls, roofs, floors on the ground, windows) with your limit, gives the insulation thickness needed, and shows condensation, drying and mould risk from monthly conditions. Withheld when metal crosses the insulation; basements are not covered.
+- **Sound insulation between rooms (since 27.60)** — `sim_acoustics` gives the sound insulation through the separating wall or floor and around it through the connected walls, ranks your options against your target, and names the path that lets most of the sound through.
+- **Glare from lamps (since 27.60)** — `sim_lighting` gives the glare rating (UGR) per place and viewing direction, its range and the worst place. Withheld where the method does not apply.
+- **Sun and shade in open spaces (since 27.60)** — the ground grid of `sim_facade` gives the share of a courtyard, playground or square with at least the hours of sun, or of shade, you ask for. Clouds are not counted.
+- **Wind from all directions in the Claude desktop app (since 27.60)** — `sim_wind` gives comfort classes from all directions there too; a stopped run continues from the finished directions. Keep the app open until the run is done.
+- **Flooded area (since 27.60)** — `sim_water` also gives the largest area under at least 10 cm and under at least 30 cm of water. Depth only, not speed.
 - **Solar-access (sun) study** — offline, no network; hours of direct sun per element over a date/time window, computed from the model's own geometry.
 - **Site context** — geocode an address and pull surrounding building footprints from public open data into a context massing.
 - **AR export** — export to **USDZ** (Apple AR Quick Look) and glTF.
@@ -294,7 +301,7 @@ inside your agent — with a price before you spend and a provenance record afte
 ## Compatibility
 - **AI clients:** any MCP-capable client. One-click for Claude (Desktop & Code), OpenAI Codex, Cursor, VS Code (Copilot agent), Windsurf, Antigravity, Gemini CLI, Cline; steps to set up JetBrains AI Assistant by hand.
 - **Recommended models** for reliable AI-composed automation: Claude Opus-class High or better; GPT-5.5 High or better.
-- **Mac:** Archi Automate for Mac 27.5, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. A licence seat works on a PC or a Mac, from the same pool.
+- **Mac:** Archi Automate for Mac 27.7, for Apple silicon Macs with macOS 15 or later: Rhino 8 (8.17 or later) and 9 with part of the Grasshopper tools, Archicad 27 to 30, Vectorworks 2026 and 2027 (no saving or exporting files) and Blender 4.2 or later, with Claude Desktop and Claude Code. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027. Simulations on the Mac since 27.6: thermal bridges, reverberation time, weather and climate, and outdoor comfort at one point. A licence seat works on a PC or a Mac, from the same pool.
 - **AI app:** when setup finds none on Windows, it offers Claude (recommended), ChatGPT or Mistral Vibe and installs your choice after Archi Automate (since 27.53). In ChatGPT, 78 read-only tools run without an approval block, and changes still ask (since 27.53).
 - **Platform:** Windows and Mac. The cloud connectors — Forma and Construction Cloud / BIM 360 — need only an internet connection and an Autodesk account.
 

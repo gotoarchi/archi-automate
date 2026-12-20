@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.58: heating loads per room, natural ventilation, PV array layout and electric lighting, on Windows.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.60: U-values and moisture of a build-up, sound insulation between rooms, glare from lamps, and sun and shade in open spaces, on Windows.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,11 +12,11 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.58-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.60-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
-**Mac:** Archi Automate for Mac 27.5 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
+**Mac:** Archi Automate for Mac 27.7 connects Claude Desktop and Claude Code to Rhino, Archicad, Vectorworks and Blender, on Macs with Apple silicon and macOS 15 or later. A licence seat works on a PC or a Mac, from the same pool. The Hub opened by the installer first offers an AI app (Claude recommended; Get Claude puts Archi Automate in its settings before Claude first opens), then sets up your design programs. Download: https://goto.archi/downloads
 
 ---
 
@@ -54,6 +54,35 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.60
+
+Ask in your own words, and give your own limit or target: the result is compared with it.
+
+- **U-values and moisture in a wall, roof, floor or window (`sim_envelope`).** *"Does this wall reach 0.25, and how thick must the insulation be if not?"* Compare up to 12 build-ups. Each gets its U-value against your limit and the insulation thickness in whole millimetres. Timber studs and battens are included; when your limit lies between the lowest and highest possible value, the result says "too close to call". With monthly inside and outside conditions, it also shows whether water condenses inside the build-up, whether it dries out again, and the risk of mould on the inner surface. The U-value is withheld when metal crosses the insulation. Insulation at the edge of a floor slab is not counted yet, and basements are not covered.
+- **Sound insulation between rooms (`sim_acoustics`).** *"Which of these three party walls reaches 55 dB, and which path lets most of the sound through?"* Sound is followed through the wall or floor itself and around it through the connected walls, and your options are ranked. If not all the connected walls are given, the value is an upper limit and is not judged.
+- **Glare from lamps (`sim_lighting`).** *"What is the glare rating at each desk, and where is it worst?"* The glare rating (UGR) for each viewing direction, its range and the worst place. It is withheld, with the reason, where the method does not apply, for example for lamps that shine mainly upwards.
+- **Sun and shade in an open space (`sim_facade`, ground grid).** *"How much of this courtyard has two hours of sun on 21 March?"* The share of a courtyard, playground or square that gets at least the hours of sun, or of shade, you ask for. Ground inside buildings is left out. Clouds are not counted.
+- **Full wind studies from the Claude desktop app (`sim_wind`).** Comfort classes from all directions, with the expected time before the run starts. Keep the app open until the run is done; if it is stopped, a new run with the same inputs continues from the finished directions. Safety classes need a long weather record: with a typical-year file they are withheld.
+- **Flooded area in a cloudburst (`sim_water`).** The largest area under at least 10 cm and under at least 30 cm of water. These areas count the depth only, not the speed of the water.
+- **Archicad in other languages.** The installer now puts the add-on into the add-ons folder your Archicad really uses, such as `Extensions` in the French version. If your Archicad is not in English and the add-on is missing, run the 27.60 installer. Mac 27.7 has the same fix. Not yet tried in a real French Archicad.
+- **Also fixed:** the PV yield now includes reflection at the module glass and the lower efficiency in weak light; the uniformity in electric lighting could read too low in rooms lit mostly by reflected light; the status of a run stopped from outside no longer reads as if it were still working.
+
+Room temperatures and overheating hours are withheld: the room calculation does not yet include shade from the building itself or its neighbours, so rooms could read too warm.
+
+These simulations are estimates for early design decisions. They follow published methods; their standard checks are marked not run unless the result says otherwise. Read the limits and the withheld values in each result. 27.60 is for Windows.
+
+**Archi Automate for Mac 27.6 and 27.7.** Mac 27.6 runs a first set of simulations on the Mac: thermal bridges, reverberation time of a room, weather and climate, and outdoor comfort at one point. The results open in your browser. Mac 27.7 adds the Archicad fix above.
+
+## What's new in 27.59
+
+- **Road noise (`sim_noise`).** Noise maps on the site and levels at the facades, and a check of the sound insulation of a facade against an indoor target. The road emission values for light, medium and heavy vehicles were checked against the published EU directive table, and all of them match; two-wheelers are not modelled. Sound absorption in air, screening and the weather correction come from published secondary sources; they have not been checked against the standard text, and every result says so.
+- **Room areas and volumes from IFC spaces (`ifc_quantities`).** `IfcSpace` is now accepted: each space gets its declared floor area and volume, its volume measured from its geometry, and totals per storey and for the building. A site, building, storey or zone is refused with a message that says what to ask for instead.
+- **Long simulations from the Claude desktop app.** Hourly ventilation, cloudburst, envelope, noise and large acoustics runs now run when you use Archi Automate from the Claude desktop app. Keep the app open until a run is done: closing it can stop the run, and the reply says so. Full wind studies run there since 27.60.
+- **PV yield label.** In 27.59 the annual yield and performance ratio of the PV array read about 4 to 8 % high, and every result said so. Corrected in 27.60.
+- **Also fixed:** heating loads use a thermal bridge value when the envelope study withheld only the surface temperature factor; the printed evidence shows each run's main result, labels, limits and withheld values; a missing wind speed no longer stops a PV study; a wrong PV or ground grid option in `sim_facade` is refused by name; room-acoustics results whose sampling error may be larger than it looks are marked.
+
+These simulations follow published methods; their standard checks are marked not run unless the result says otherwise. Read the limits and the withheld values in each result. 27.59 is for Windows.
 
 ## What's new in 27.58
 
@@ -209,7 +238,7 @@ For Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS and Un
 | **Autodesk Forma** | cloud service | **Cloud connector — nothing to install**; browser sign-in |
 | **Autodesk Construction Cloud / BIM 360** | cloud service (US · EMEA) | **Cloud connector — nothing to install**; browser sign-in |
 
-On a Mac (Archi Automate for Mac 27.5, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. The other hosts, saving and exporting Vectorworks files, the studies, the viewer and the IFC tools need Windows.
+On a Mac (Archi Automate for Mac 27.7, Apple silicon, macOS 15 or later): Rhino 8 (8.17 or later) and 9, with part of the Grasshopper tools; Archicad 27, 28, 29 and 30; Vectorworks 2026 and 2027; Blender 4.2 or later. Tested on a Mac: Rhino 9, Archicad 30 and Vectorworks 2027; the other versions pass our automated setup checks but have not yet been tested in the program on a Mac. A first set of simulations runs on the Mac: thermal bridges, reverberation time, weather and climate, and outdoor comfort at one point, with the results in your browser. The other hosts, saving and exporting Vectorworks files, the other studies and the IFC tools need Windows.
 
 openBIM works on IFC exported from **any** authoring tool (Revit, Archicad, Rhino, Tekla, MicroStation, …), independent of vendor.
 
