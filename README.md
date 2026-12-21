@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.61: how air moves in a room, river and sea floods, a hot day outdoors, and twelve more studies, on Windows.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.62: compare a study with a country's rule, early fire questions, and railway noise, on Windows.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.61-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.62-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
@@ -54,6 +54,19 @@ Each example has the prompt, the tools used, the result and its limits on its pa
 Renders are AI-generated and labelled as such on their pages. Studies marked "in development" are early-stage. Examples for Archicad, AutoCAD, Vectorworks, SketchUp, QGIS, Unreal Engine, Forma and Construction Cloud are not published yet.
 
 ---
+
+## What's new in 27.62
+
+Compare a study with a country's rule, measure early fire questions, and add trains to the noise map. Ask in your own words, and give your own limit or target: the result is compared with it.
+
+- **Country rules for your studies (`sim_country_profile`).** *"Do these rooms reach the 2.0 % daylight factor in the Norwegian guidance?"* Compare a finished sun, daylight, traffic noise or flood study with one rule of Norway, Sweden, Denmark, Germany or Switzerland. Each rule names its official page and the date it was read. Of 39 rules, 34 were read at the official source; 5 stay blocked until a person checks the source (the Oslo sun norm, sun in Swedish dwellings, the Bern window rule, Swiss road and rail noise). You choose the rule; the authority decides.
+- **Early fire questions (`sim_fire_check`).** *"Use 10 mm per person. Is the stair wide enough for 140 people upstairs?"* Exit widths, distances between facades and windows, fire data in the model, and hose and ladder access, against limits you give. Scene exports carry no fire ratings yet, so you supply them. Every result starts by saying it is an early design estimate, not a fire concept and not an approval.
+- **Railway noise (`sim_noise`).** *"Two tracks with 120 passenger and 30 freight trains a day: does a 3 m screen help the house?"* Road, rail and both together on each facade, by day, evening and night. You give the trains for each track and period. Level ground; viaducts, embankments and reflections from trains are not included. Road noise is unchanged.
+- **Viewer:** fire check results are shown on the plain map.
+
+Not in 27.62: the peak cooling load per room, and the yearly heating and cooling needs from the room study (type them in `sim_energy`).
+
+These simulations are estimates for early design decisions. Reference checks are marked not run unless the result says otherwise. Read the limits and the withheld values in each result. 27.62 is for Windows; the Mac version is separate.
 
 ## What's new in 27.61
 
