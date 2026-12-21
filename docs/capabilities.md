@@ -1,6 +1,6 @@
 # Archi Automate — Capability Reference
 
-A plain-language reference of what Archi Automate can do across hosts, current as of version **27.60**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
+A plain-language reference of what Archi Automate can do across hosts, current as of version **27.61**. For setup, see [`connect.md`](connect.md); for the product overview, see https://goto.archi/ai-for-aec.
 
 All capabilities are exposed as MCP tools, namespaced per host (`revit_*`, `archicad_*`, `rhino_*`, `grasshopper_*`, `autocad_*`, `vectorworks_*`, `sketchup_*`, `blender_*`, `qgis_*`, `unreal_*`, `femdesign_*`, `ifc_*`, `forma_*`, `acc_*`), plus the Dynamic Bridge's `dotnet_*` tools, image-generation tools (`render_*`, `provider_*`), with cross-host tools so the AI can target any open session and check the connection (`archi_check_connection`, since 27.45: a reply that starts with "Connected" means it works). Since 27.45 the AI can also take a picture of the view in Archicad, AutoCAD, Blender, QGIS, Rhino, SketchUp, Unreal and Vectorworks (`<host>_capture_view`, as in Revit) to check its work.
 
@@ -292,6 +292,13 @@ inside your agent — with a price before you spend and a provenance record afte
 - **Sun and shade in open spaces (since 27.60)** — the ground grid of `sim_facade` gives the share of a courtyard, playground or square with at least the hours of sun, or of shade, you ask for. Clouds are not counted.
 - **Wind from all directions in the Claude desktop app (since 27.60)** — `sim_wind` gives comfort classes from all directions there too; a stopped run continues from the finished directions. Keep the app open until the run is done.
 - **Flooded area (since 27.60)** — `sim_water` also gives the largest area under at least 10 cm and under at least 30 cm of water. Depth only, not speed.
+- **Room air (since 27.61)** — `sim_room_air` compares up to four positions of air grilles in a rectangular room without heating or cooling: the age of the air and the fastest air where people sit. Not draught or comfort.
+- **River and sea floods, water paths and measures (since 27.61)** — `sim_water` takes a water level you give, shows where water runs and which hollows fill, and compares with and without basins, walls, gullies, pipes and culverts. It does not say how likely a flood is.
+- **A hot day outdoors (since 27.61)** — `sim_outdoor_comfort` with `hot_day` compares radiant heat on a person and ground temperature for two designs; trees give shade, not cooler air.
+- **Trees in the sun study (since 27.61)** — tree crowns dim the sun, with leaves or bare.
+- **Energy, green factor, views, glass, movement, escape, rights of light (since 27.61)** — `sim_energy` (from the heating and cooling needs you type), `sim_green_factor` (Norway), `sim_views`, `sim_glazing`, `sim_thermal_movement`, `sim_escape` (against your limits, not an approval) and `sim_rights_of_light` (England and Wales, to be confirmed by a surveyor); echo time with furniture and people in `sim_acoustics`.
+- **Ground heights and hazard maps (since 27.61)** — `sim_site_terrain` (Norway, Switzerland, the Netherlands, England) and `sim_site_hazards` (Norway) ask once per project before the location is sent.
+- **Room temperatures with shade (since 27.61)** — `sim_facade` comfort, after two questions about cooling and open windows.
 - **Solar-access (sun) study** — offline, no network; hours of direct sun per element over a date/time window, computed from the model's own geometry.
 - **Site context** — geocode an address and pull surrounding building footprints from public open data into a context massing.
 - **AR export** — export to **USDZ** (Apple AR Quick Look) and glTF.

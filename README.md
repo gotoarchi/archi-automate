@@ -1,6 +1,6 @@
 # Archi Automate — AI for AEC
 
-**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.60: U-values and moisture of a build-up, sound insulation between rooms, glare from lamps, and sun and shade in open spaces, on Windows.**
+**One AI connection for Revit, Archicad, Rhino, AutoCAD, Vectorworks, SketchUp, Blender, QGIS, Unreal Engine, FEM-Design, openBIM/IFC, Tekla Structures through the Dynamic Bridge — and Autodesk Forma and Construction Cloud in the cloud. FEM-Design (StruSoft) as a preview: your assistant builds or changes a structural model, runs every analysis and design check FEM-Design's API offers, and reads every result table. New in 27.61: how air moves in a room, river and sea floods, a hot day outdoors, and twelve more studies, on Windows.**
 
 Archi Automate is a commercial **MCP (Model Context Protocol) server** that connects AI assistants — the Claude (Anthropic), GPT/Codex (OpenAI), and Gemini (Google) families — to your **live AEC models**. Query, analyze, validate, and automate with natural language, across multiple design tools at once, from the AI client you already use.
 
@@ -12,7 +12,7 @@ Archi Automate is a commercial **MCP (Model Context Protocol) server** that conn
 [![Examples](https://img.shields.io/badge/examples-archiautomate.com-3346B8)](https://archiautomate.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-5b9bff)](https://modelcontextprotocol.io)
 [![Trial](https://img.shields.io/badge/trial-14--day%20free-2e7d32)](https://goto.archi/ai-for-aec)
-[![Version](https://img.shields.io/badge/version-27.60-4d4d4d)](https://goto.archi/ai-for-aec)
+[![Version](https://img.shields.io/badge/version-27.61-4d4d4d)](https://goto.archi/ai-for-aec)
 
 **Platforms:** Windows and Mac. The cloud connectors (Forma, Construction Cloud / BIM 360) need no installed app.
 
@@ -55,6 +55,24 @@ Renders are AI-generated and labelled as such on their pages. Studies marked "in
 
 ---
 
+## What's new in 27.61
+
+See how air moves in a room, where flood water goes, and how hot a square gets, before you build. Ask in your own words, and give your own limit or target: the result is compared with it.
+
+- **How air moves in a room (`sim_room_air`).** *"Should we move the supply grille 1.2 m to the side?"* Compare up to four positions of air grilles: how old the air is where people sit, and the fastest air there. Only rectangular rooms, without heating or cooling. It does not predict draught or comfort. It needs OpenFOAM, like the wind study.
+- **River and sea floods (`sim_water`).** *"Does the river at 1.6 m reach the shop door?"* Give a water level and its source, also one that changes over time. Archi does not say how likely a flood is; this is not a flood risk assessment.
+- **Water paths, basins, walls, gullies and pipes (`sim_water`).** *"Does a small basin keep water from my door?"* Where rain water runs and which hollows fill, and the same rain or flood with and without a basin, ditch, wall, raised ground, gully, pipe or culvert. A full engine handles fast water, such as a broken flood wall. Differences up to 10 mm are too close to call.
+- **A hot day outdoors (`sim_outdoor_comfort`, `hot_day`).** *"Do eight street trees help this square?"* Radiant heat on a person and ground temperature, for two designs. Trees, grass and water give shade but do not cool the air in this study.
+- **Trees in the sun study (`sim_sun`).** Tree crowns now dim the sun, with leaves or bare.
+- **More studies:** yearly energy and CO2 from the heating and cooling needs you type (`sim_energy`); the Norwegian blue-green factor (`sim_green_factor`); protected views (`sim_views`); echo time with furniture and people (`sim_acoustics`); glass panes from the maker's data (`sim_glazing`); movement from heat and cold and joint widths (`sim_thermal_movement`); escape distances and exit widths against your limits, not an approval (`sim_escape`); rights of light in England and Wales, to be confirmed by a surveyor (`sim_rights_of_light`).
+- **Ground heights and hazard maps (`sim_site_terrain`, `sim_site_hazards`).** Public ground heights in Norway, Switzerland, the Netherlands and England, and hazard maps in Norway. "Not mapped" does not mean "no hazard". Both ask once per project before they send the site's location to a public map service; the model and the project name are not sent.
+- **Room temperatures with shade (`sim_facade`, comfort).** How warm rooms get in summer, with shade from the building and its neighbours, after two questions: are the rooms cooled, and do windows open at night and at weekends? With cooling, only the sun that enters is shown.
+- **Fixed, run these studies again:** noise on the quiet side of buildings no longer depends on how the same building is drawn; glare ratings work for ordinary ceiling lights; a raised slab no longer blocks the rain below it. The yearly outdoor comfort map cannot compare ground materials and now says so: use the hot day study.
+
+Not in 27.61: comparison of kitchen exhaust outlets (its checks are not finished, so the request is refused), and hazard maps outside Norway.
+
+These simulations are estimates for early design decisions. Reference checks are marked not run unless the result says otherwise. Read the limits and the withheld values in each result. 27.61 is for Windows; the Mac version is not changed.
+
 ## What's new in 27.60
 
 Ask in your own words, and give your own limit or target: the result is compared with it.
@@ -68,7 +86,7 @@ Ask in your own words, and give your own limit or target: the result is compared
 - **Archicad in other languages.** The installer now puts the add-on into the add-ons folder your Archicad really uses, such as `Extensions` in the French version. If your Archicad is not in English and the add-on is missing, run the 27.60 installer. Mac 27.7 has the same fix. Not yet tried in a real French Archicad.
 - **Also fixed:** the PV yield now includes reflection at the module glass and the lower efficiency in weak light; the uniformity in electric lighting could read too low in rooms lit mostly by reflected light; the status of a run stopped from outside no longer reads as if it were still working.
 
-Room temperatures and overheating hours are withheld: the room calculation does not yet include shade from the building itself or its neighbours, so rooms could read too warm.
+Room temperatures and overheating hours were withheld in 27.60 (shown since 27.61, with shade).
 
 These simulations are estimates for early design decisions. They follow published methods; their standard checks are marked not run unless the result says otherwise. Read the limits and the withheld values in each result. 27.60 is for Windows.
 
